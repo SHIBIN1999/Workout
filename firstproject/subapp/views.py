@@ -4,6 +4,12 @@ from django.http import HttpResponse
 # Create your views here.
 
 def create(request):
-    s={'m':[{'title':'the gulf','summary':'sre','year':2010,'success':True},
-            {'title':'ladak','summary':'kumari','year':2009,'success':True}]}
-    return render(request,'create.html',s)
+   
+    return render(request,'create.html')
+
+def list(request):
+    return render(request,'list.html')
+
+
+def edit(request):
+    return render(request,'edit.html')
