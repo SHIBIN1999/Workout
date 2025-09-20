@@ -1,3 +1,8 @@
-<h1>title=</h1>
-<h1>summary=</h1>
-<h1>year=</h1>
+{% for k in m%}
+<h1>title={{k.title}}</h1>
+<h1>summary={{k.summary}}</h1>
+<h1>year={{k.year}}</h1>
+{% if k.success%}
+i tell
+{% endif %}
+{% endfor %}
