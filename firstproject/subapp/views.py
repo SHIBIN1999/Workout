@@ -4,8 +4,11 @@ from django.http import HttpResponse
 # Create your views here.
 
 def create(request):
+    s={'m':[{'im':'1.jpeg'},
+            {'im':'1.jpeg'},
+            {'im':'1.jpeg'}]}
    
-    return render(request,'create.html')
+    return render(request,'create.html',s)
 
 def list(request):
     return render(request,'list.html')
