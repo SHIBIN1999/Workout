@@ -1,27 +1,50 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from . models import Student
 
 
 
 def create(request):
     if request.POST:
-        print(request.POST)
+        title=request.POST.get('title')
+        summary=request.POST.get('summary')
+        year=request.POST.get('year')
+        Obj=Student(title=title,summary=summary,year=year)
+        Obj.save()
+
    
     return render(request,'create.html')
 
 
 
-# def create(request):
-#     if request.method == "POST":
-#         title = request.POST.get('title')
-#         print(title)  # Debugging: print in console
-#         # You can save to DB here
-
-#     return render(request, 'create.html')
-
 def list(request):
-    return render(request,'list.html')
+    obj_id=Student.objects.all()
+    return render(request,'list.html',{'obj':obj_id})
+
+def table(request):
+    obj_id=Student.objects.all()
+    return render(request,'table.html',{'obj':obj_id})
+
+def delete(request,pk):
+    obj_id=Student.objects.get(pk=pk)
+    obj_id.delete()
+    obj_id=Student.objects.all()
+    return render(request,'table.html',{'obj':obj_id})
 
 
-def edit(request):
-    return render(request,'edit.html')
+
+
+def edit(request,pk):
+    obj_id=Student.objects.get(pk=pk)
+    if request.POST:
+        title=request.POST.get('title')
+        summary=request.POST.get('summary')
+        year=request.POST.get('year')
+        obj_id.title=title
+        obj_id.summary=summary
+        obj_id.year=year
+        obj_id.save()
+
+
+    return render(request,'edit.html',{'obj.id':obj_id})
+

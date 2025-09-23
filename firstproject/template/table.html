@@ -1,0 +1,17 @@
+<h1>STUDENT TABLE</h1>
+<table>
+    <tr>
+        <td>title</td>
+        <td>summary</td>
+        <td>year</td>
+        <td>edit/delete</td>
+    </tr>
+{% for k in obj%}
+<tr>
+<td><h1>{{k.title}}</h1></td>
+<td><h1>summary={{k.summary}}</h1></td>
+<td><h1>year={{k.year}}</h1></td>
+<td><a href="{% url 'edit' k.id %}">edit</a>/<a href="{% url 'delete' k.id%}">delete</a></td>
+</tr>
+{% endfor%}
+</table>
