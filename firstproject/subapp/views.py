@@ -1,10 +1,12 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from . models import Student
+from . forms import StudentForm
 
 
 
 def create(request):
+    frm=StudentForm()
     if request.POST:
         title=request.POST.get('title')
         summary=request.POST.get('summary')
@@ -13,7 +15,7 @@ def create(request):
         Obj.save()
 
    
-    return render(request,'create.html')
+    return render(request,'create.html',{'frm':frm})
 
 
 
